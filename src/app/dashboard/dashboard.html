@@ -1,0 +1,211 @@
+<div class="container-fluid mt-0 p-0 overflow-hidden">
+    <div class="row g-0">
+        <!-- SIDEBAR -->
+        <div class="col-md-2 bg-dark text-white p-4 min-vh-100 shadow">
+            <h4 class="fw-bold mb-4" style="color: #00bcd4;">ADMIN CONTROL</h4>
+            <ul class="nav flex-column sidebar-nav">
+                <li class="nav-item mb-2"
+                    *ngFor="let tab of ['bicycles', 'ebooks', 'orders', 'customers', 'employees', 'roles']">
+                    <a class="nav-link text-white text-capitalize p-2 rounded" [class.active-tab]="activeTab === tab"
+                        (click)="switchTab(tab)" style="cursor: pointer;">
+                        Quản Lý {{ tab }}
+                    </a>
+                </li>
+                <hr class="bg-secondary">
+                <li class="nav-item"><a class="nav-link text-info" href="/home" style="text-decoration: none;">← Về
+                        Trang chủ</a></li>
+            </ul>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="col-md-10 p-4 bg-light">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-uppercase" style="color: #333;">DANH SÁCH {{ activeTab }}</h2>
+                <button class="btn text-white fw-bold shadow-sm" style="background-color: #00bcd4;"
+                    (click)="openForm(activeTab)">
+                    + Thêm {{ activeTab }}
+                </button>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 text-center">
+                        <thead class="table-light">
+                            <!-- Headers cho từng loại quản lý -->
+                            <tr *ngIf="activeTab === 'bicycles'">
+                                <th>Ảnh</th>
+                                <th>Tên Xe</th>
+                                <th>Loại</th>
+                                <th>Giá</th>
+                                <th>Thao tác</th>
+                            </tr>
+                            <tr *ngIf="activeTab === 'ebooks'">
+                                <th>Bìa</th>
+                                <th>Tiêu đề</th>
+                                <th>Tác giả</th>
+                                <th>Giá</th>
+                                <th>Thao tác</th>
+                            </tr>
+                            <tr *ngIf="activeTab === 'orders'">
+                                <th>Mã Đơn</th>
+                                <th>Khách Hàng</th>
+                                <th>Tổng Tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                            <tr *ngIf="activeTab === 'customers'">
+                                <th>Họ Tên</th>
+                                <th>Email</th>
+                                <th>Số Điện Thoại</th>
+                                <th>Địa chỉ</th>
+                                <th>Thao tác</th>
+                            </tr>
+                            <tr *ngIf="activeTab === 'employees'">
+                                <th>Họ Tên</th>
+                                <th>Chức vụ</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                                <th>Thao tác</th>
+                            </tr>
+                            <tr *ngIf="activeTab === 'roles'">
+                                <th>Mã Role</th>
+                                <th>Tên Role</th>
+                                <th colspan="2">Mô tả</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of getListByType(activeTab)">
+                                <!-- Cột Ảnh (Chỉ cho Xe và Ebook) -->
+                                <td *ngIf="activeTab === 'bicycles' || activeTab === 'ebooks'">
+                                    <img [src]="item.image || item.thumbnail" width="50" class="rounded shadow-sm"
+                                        style="object-fit: cover;">
+                                </td>
+
+                                <!-- Dữ liệu chính -->
+                                <td class="fw-bold text-start">{{ item.name || item.title || item.customer || item.id }}
+                                </td>
+
+                                <!-- Thông tin phụ tùy loại -->
+                                <td *ngIf="activeTab === 'bicycles'">{{ item.type }}</td>
+                                <td *ngIf="item.price || item.total">{{ (item.price || item.total) |
+                                    currency:'VND':'symbol':'1.0-0' }}</td>
+                                <td *ngIf="item.author">{{ item.author }}</td>
+                                <td *ngIf="item.email">{{ item.email }}</td>
+                                <td *ngIf="item.position">{{ item.position }}</td>
+
+                                <td *ngIf="item.status">
+                                    <span class="badge"
+                                        [ngClass]="item.status === 'Hoàn thành' || item.status === 'Đang làm việc' ? 'bg-success' : 'bg-warning text-dark'">
+                                        {{ item.status }}
+                                    </span>
+                                </td>
+
+                                <!-- Nút Thao Tác -->
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-warning me-2"
+                                        (click)="openForm(activeTab, item)">Sửa</button>
+                                    <button class="btn btn-sm btn-outline-danger"
+                                        (click)="deleteItem(activeTab, item.id)">Xóa</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CHỈNH SỬA / THÊM MỚI -->
+<div class="modal-overlay" *ngIf="showForm">
+    <div class="modal-content p-4 shadow-lg border-0" style="max-width: 650px; border-radius: 15px;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold m-0" style="color: #00bcd4;">
+                {{ isEditing ? 'CẬP NHẬT' : 'THÊM MỚI' }} {{ activeTab | uppercase }}
+            </h3>
+            <button class="btn-close" (click)="showForm = false"></button>
+        </div>
+
+    <div class="row overflow-auto" style="max-height: 70vh;">
+    
+        <!-- 1. INPUT TÊN XE / TIÊU ĐỀ -->
+        <div class="col-12 mb-3">
+            <label class="small fw-bold mb-1">Tên / Tiêu đề:</label>
+            <input *ngIf="activeTab === 'ebooks'" class="form-control" [(ngModel)]="currentData.title"
+                placeholder="Nhập tiêu đề sách...">
+            <input *ngIf="activeTab !== 'ebooks'" class="form-control" [(ngModel)]="currentData.name"
+                placeholder="Nhập tên hiển thị...">
+        </div>
+    
+        <!-- 2. INPUT GIÁ TRỊ & LOẠI XE -->
+        <div class="row px-3">
+            <!-- Cột Giá -->
+            <div class="col-md-6 mb-3" *ngIf="activeTab === 'bicycles' || activeTab === 'orders' || activeTab === 'ebooks'">
+                <label class="small fw-bold mb-1">Giá trị (VNĐ):</label>
+                <!-- Tách riêng ngModel cho từng tab để tránh lỗi logic || -->
+                <input *ngIf="activeTab === 'bicycles'" type="number" class="form-control" [(ngModel)]="currentData.price">
+                <input *ngIf="activeTab === 'orders' || activeTab === 'ebooks'" type="number" class="form-control"
+                    [(ngModel)]="currentData.total">
+            </div>
+    
+            <!-- Cột Loại xe (Chỉ hiện cho Bicycles) -->
+            <div class="col-md-6 mb-3" *ngIf="activeTab === 'bicycles'">
+                <label class="small fw-bold mb-1">Loại xe:</label>
+                <select class="form-select" [(ngModel)]="currentData.type">
+                    <option value="Xe đạp địa hình">Xe đạp địa hình</option>
+                    <option value="Xe đạp đua">Xe đạp đua</option>
+                    <option value="Xe đạp đường phố">Xe đạp đường phố</option>
+                    <option value="Xe đạp điện">Xe đạp điện</option>
+                </select>
+            </div>
+        </div>
+    
+        <!-- 3. CHỌN HÌNH ẢNH (Có Preview) -->
+        <div class="col-12 mb-3" *ngIf="activeTab === 'bicycles' || activeTab === 'ebooks'">
+            <label class="small fw-bold mb-1">Hình ảnh sản phẩm:</label>
+            <div class="d-flex gap-3 align-items-start border p-2 rounded bg-light">
+                <div class="flex-grow-1">
+                    <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" class="d-none">
+                    <button type="button" class="btn btn-secondary btn-sm w-100 mb-2" (click)="fileInput.click()">
+                        <i class="bi bi-upload"></i> Chọn file từ máy tính
+                    </button>
+                    <!-- Tách input URL -->
+                    <input *ngIf="activeTab === 'bicycles'" class="form-control form-control-sm"
+                        [(ngModel)]="currentData.image" placeholder="Hoặc dán URL ảnh...">
+                    <input *ngIf="activeTab === 'ebooks'" class="form-control form-control-sm"
+                        [(ngModel)]="currentData.thumbnail" placeholder="Hoặc dán URL ảnh...">
+                </div>
+    
+                <!-- Ô Xem trước ảnh -->
+                <div class="preview-box border bg-white"
+                    style="width: 80px; height: 80px; border-radius: 8px; overflow: hidden;">
+                    <img [src]="activeTab === 'bicycles' ? currentData.image : currentData.thumbnail"
+                        *ngIf="currentData.image || currentData.thumbnail" class="w-100 h-100" style="object-fit: cover;">
+                </div>
+            </div>
+        </div>
+
+            <!-- Thông tin bổ sung cho Ebooks -->
+            <ng-container *ngIf="activeTab === 'ebooks'">
+                <div class="col-md-6 mb-3">
+                    <label class="small fw-bold mb-1">Tác giả:</label>
+                    <input class="form-control" [(ngModel)]="currentData.author">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="small fw-bold mb-1">Thể loại:</label>
+                    <input class="form-control" [(ngModel)]="currentData.category">
+                </div>
+            </ng-container>
+        </div>
+
+        <!-- FOOTER MODAL -->
+        <div class="text-end mt-4 pt-3 border-top">
+            <button class="btn btn-light me-2 border px-4" (click)="showForm = false">Hủy</button>
+            <button class="btn text-white fw-bold px-5 shadow-sm" style="background-color: #00bcd4;"
+                (click)="saveData()">
+                XÁC NHẬN LƯU
+            </button>
+        </div>
+    </div>
+</div>

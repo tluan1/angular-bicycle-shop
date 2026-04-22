@@ -1,0 +1,29 @@
+<div class="container mt-5 pb-5">
+    <div class="p-4 mb-5 text-white rounded text-center shadow-sm" style="background-color: #00bcd4;">
+        <h1 class="fw-bold">Về Chúng Tôi</h1>
+        <p>Hành trình mang lại những vòng quay hạnh phúc</p>
+    </div>
+
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-3" style="color: #00bcd4;">Câu Chuyện Bike Store</h2>
+            <p>Được thành lập với niềm đam mê xe đạp bất tận, chúng tôi không chỉ bán xe đạp mà còn mong muốn xây dựng
+                một cộng đồng yêu vận động và bảo vệ môi trường.</p>
+            <p>Từ những dòng xe địa hình mạnh mẽ đến xe trẻ em đáng yêu, mỗi sản phẩm đều được kiểm tra kỹ lưỡng trước
+                khi trao đến tay khách hàng.</p>
+        </div>
+        <div class="col-md-6 text-center">
+            <img src="assets/images/about-store.jpg" class="img-fluid rounded shadow" alt="Bike Store">
+        </div>
+    </div>
+
+    <div class="row g-4 text-center">
+        <div class="col-6 col-md-3" *ngFor="let item of coreValues">
+            <div class="p-3 border rounded shadow-sm h-100 bg-light">
+                <div class="fs-1 mb-2">{{ item.icon }}</div>
+                <h5 class="fw-bold">{{ item.title }}</h5>
+                <p class="small text-muted">{{ item.desc }}</p>
+            </div>
+        </div>
+    </div>
+</div>

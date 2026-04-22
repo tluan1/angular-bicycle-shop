@@ -1,0 +1,62 @@
+
+<div class="container mt-5">
+    <h2 class="mb-4">Giỏ hàng của bạn</h2>
+
+    <div *ngIf="cartItems.length === 0" class="alert alert-info">
+        Giỏ hàng trống. <a routerLink="/">Quay lại mua sắm ngay!</a>
+    </div>
+
+    <div *ngIf="cartItems.length > 0" class="row">
+        <div class="col-md-8">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Tổng</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of cartItems">
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img [src]="item.bicycle.image" width="60" class="me-3 rounded">
+                                <span>{{ item.bicycle.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ item.bicycle.price | currency:'VND' }}</td>
+                        <td>
+                            <div class="d-flex">
+                                <button class="btn btn-sm btn-outline-secondary"
+                                    (click)="updateQuantity(item.id, item.quantity, -1)">-</button>
+                                <span class="mx-2">{{ item.quantity }}</span>
+                                <button class="btn btn-sm btn-outline-secondary"
+                                    (click)="updateQuantity(item.id, item.quantity, 1)">+</button>
+                            </div>
+                        </td>
+                        <td class="fw-bold">{{ (item.bicycle.price * item.quantity) | currency:'VND' }}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" (click)="removeItem(item.id)">Xóa</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="btn btn-link text-danger" (click)="clearAll()">Xóa sạch giỏ hàng</button>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm">
+                <h4>Tóm tắt đơn hàng</h4>
+                <hr>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Tổng tiền hàng:</span>
+                    <span class="fw-bold">{{ totalPrice | currency:'VND' }}</span>
+                </div>
+                <button class="btn btn-primary w-100 py-2 fw-bold rounded-pill"
+                routerLink="/checkout">TIẾN HÀNH THANH TOÁN</button>
+            </div>
+        </div>
+    </div>
+</div>

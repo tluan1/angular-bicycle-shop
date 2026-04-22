@@ -1,0 +1,103 @@
+/* Tổng quan container */
+.container {
+    max-width: 1000px;
+    /* Thu hẹp chiều rộng để dễ tập trung vào form */
+}
+
+/* Tiêu đề trang */
+h2 {
+    color: #333;
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #00bcd4;
+    /* Màu chủ đạo Cyan */
+}
+
+/* Kiểu dáng các thẻ Input và Textarea */
+.form-control {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #00bcd4;
+    box-shadow: 0 0 0 0.2rem rgba(0, 188, 212, 0.25);
+}
+
+/* Card tóm tắt đơn hàng bên phải */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    /* Giữ bảng tóm tắt cố định khi cuộn trang dài */
+    top: 20px;
+}
+
+.list-group-item {
+    padding: 15px 0;
+    border-bottom: 1px dashed #ddd;
+    /* Tạo đường kẻ đứt cho giống hóa đơn */
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+/* Nút xác nhận đặt hàng */
+.btn-primary {
+    background-color: #00bcd4;
+    border: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 15px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0097a7;
+    transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+    background-color: #ccc;
+}
+
+/* Kiểu dáng phương thức thanh toán (Radio) */
+.form-check {
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-check:hover {
+    background-color: #f8f9fa;
+}
+
+.form-check-input:checked+.form-check-label {
+    font-weight: bold;
+    color: #00bcd4;
+}
+
+/* Tối ưu hiển thị trên mobile */
+@media (max-width: 768px) {
+    .card {
+        position: static;
+        margin-top: 30px;
+    }
+}

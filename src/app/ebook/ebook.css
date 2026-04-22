@@ -1,0 +1,25 @@
+.text-cyan {
+    color: #00bcd4;
+}
+
+.btn-cyan {
+    background-color: #00bcd4;
+    border: none;
+}
+
+.btn-cyan:hover {
+    background-color: #0097a7;
+}
+
+.ebook-card {
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+.ebook-card:hover {
+    transform: translateY(-5px);
+}
+
+.ebook-header {
+    background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%) !important;
+}

@@ -1,0 +1,44 @@
+<header class="header">
+    <div class="header-container">
+        <div class="logo">
+            <a routerLink="/">
+                <h1>🚴 Bike Store</h1>
+            </a>
+        </div>
+
+        <nav class="nav">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Trang Chủ</a>
+            <a routerLink="/products" class="nav-link">Sản Phẩm</a>
+            <a routerLink="/ebooks" routerLinkActive="active">E-Book</a>
+            <a class="nav-link" routerLink="/about" routerLinkActive="active-link">Về Chúng Tôi</a>
+        </nav>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Tìm kiếm xe đạp..." [(ngModel)]="searchQuery" (keyup.enter)="search()" />
+            <button (click)="search()">🔍</button>
+        </div>
+
+        <div class="header-actions">
+            <a routerLink="/cart" class="cart-link">
+                <span>🛒</span>
+                <span class="cart-badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+            </a>
+
+            <div class="user-menu" *ngIf="(isAuthenticated$ | async); else loginLink">
+                <button (click)="toggleMenu()" class="user-btn">
+                    <span>👤</span>
+                    {{ (currentUser$ | async)?.fullName || 'User' }}
+                </button>
+                <div class="dropdown" *ngIf="isMenuOpen">
+                    <a routerLink="/dashboard">Tài Khoản</a>
+                    <a routerLink="/orders">Đơn Hàng Của Tôi</a>
+                    <button (click)="logout()" class="logout-btn">Đăng Xuất</button>
+                </div>
+            </div>
+
+            <ng-template #loginLink>
+                <a routerLink="/login" class="login-link">Đăng Nhập</a>
+            </ng-template>
+        </div>
+    </div>
+</header>

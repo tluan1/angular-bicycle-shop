@@ -1,0 +1,46 @@
+<div class="auth-container d-flex align-items-center justify-content-center">
+    <div class="card auth-card shadow-lg p-4">
+        <div class="card-body">
+            <h2 class="text-center mb-4 fw-bold text-primary">Đăng Nhập</h2>
+
+            <div *ngIf="errorMessage" class="alert alert-danger role='alert'">
+                {{ errorMessage }}
+            </div>
+
+            <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Tên đăng nhập</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Nhập admin"
+                        [(ngModel)]="loginData['username']" required #user="ngModel">
+                    <div *ngIf="user.invalid && user.touched" class="text-danger small">
+                        Vui lòng nhập tên đăng nhập.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Mật khẩu</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Nhập 123456"
+                        [(ngModel)]="loginData['password']" required #pass="ngModel">
+                    <div *ngIf="pass.invalid && pass.touched" class="text-danger small">
+                        Vui lòng nhập mật khẩu.
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg" [disabled]="loginForm.invalid">
+                        Đăng Nhập
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-3">
+                <p class="text-muted small">
+                    Chưa có tài khoản? <a href="#" class="text-decoration-none">Đăng ký ngay</a>
+                </p>
+                <a routerLink="/" class="text-secondary small text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> Quay lại trang chủ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

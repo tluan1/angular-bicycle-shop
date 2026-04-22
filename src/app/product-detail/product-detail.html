@@ -1,0 +1,47 @@
+<div class="container mt-5" *ngIf="bicycle; else notFound">
+    <div class="row">
+        <div class="col-md-6">
+            <img [src]="bicycle.image" [alt]="bicycle.name" class="img-fluid rounded shadow">
+        </div>
+
+        <div class="col-md-6">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a (click)="goBack()" style="cursor:pointer">Sản phẩm</a></li>
+                    <li class="breadcrumb-item active">{{bicycle.type}}</li>
+                </ol>
+            </nav>
+
+            <h1 class="display-5 fw-bold">{{bicycle.name}}</h1>
+            <p class="text-muted">Hãng: <span class="badge bg-secondary">{{bicycle.brand}}</span></p>
+
+            <h2 class="text-danger my-4">{{bicycle.price | currency:'VND'}}</h2>
+
+            <div class="specs-box p-3 bg-light rounded mb-4">
+                <h5>Thông số kỹ thuật:</h5>
+                <ul class="list-unstyled">
+                    <li><strong>Kích cỡ khung:</strong> {{bicycle.frameSize}}</li>
+                    <li><strong>Kích cỡ bánh:</strong> {{bicycle.wheelSize}}</li>
+                    <li><strong>Chất liệu:</strong> {{bicycle.material}}</li>
+                    <li><strong>Màu sắc:</strong> {{bicycle.color}}</li>
+                </ul>
+            </div>
+
+            <p class="lead">{{bicycle.description}}</p>
+
+            <div class="d-flex align-items-center gap-3 mt-4">
+                <input type="number" class="form-control" style="width: 80px" [(ngModel)]="quantity" min="1">
+                <button class="btn btn-primary btn-lg px-5" (click)="addToCart()">
+                    <i class="bi bi-cart-plus"></i> Thêm vào giỏ hàng
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #notFound>
+    <div class="container text-center mt-5">
+        <h3>Rất tiếc, không tìm thấy thông tin sản phẩm này!</h3>
+        <button class="btn btn-outline-primary mt-3" (click)="goBack()">Quay lại cửa hàng</button>
+    </div>
+</ng-template>

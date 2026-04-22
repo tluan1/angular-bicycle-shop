@@ -1,0 +1,80 @@
+{
+  "products": [
+    {
+      "id": "6764",
+      "name": "Xe đạp địa hình Mountain Bike A1",
+      "category": "Địa hình",
+      "price": 41000,
+      "quantity": 10,
+      "image": "assets/image/bike1.jpg",
+      "description": "Xe đạp leo núi bền bỉ, khung nhôm nhẹ."
+    },
+    {
+      "id": "67d3",
+      "name": "Xe đạp đường phố City Pro",
+      "category": "Đường phố",
+      "price": 64000,
+      "quantity": 5,
+      "image": "assets/image/bike2.jpg",
+      "description": "Thiết kế thanh lịch cho việc đi làm hằng ngày."
+    },
+    {
+      "id": "6762",
+      "name": "Xe đạp trẻ em KidRacer",
+      "category": "Trẻ em",
+      "price": 134000,
+      "quantity": 15,
+      "image": "assets/image/bike3.jpg",
+      "description": "An toàn với bánh phụ và phanh nhạy."
+    }
+  ],
+  "categories": [
+    { "id": "1", "name": "TẤT CẢ XE", "icon": "assets/image/icon_all.png" },
+    { "id": "2", "name": "Địa hình", "icon": "assets/image/icon_mtb.png" },
+    { "id": "3", "name": "Đường phố", "icon": "assets/image/icon_city.png" },
+    { "id": "4", "name": "Trẻ em", "icon": "assets/image/icon_kid.png" }
+  ],
+  "users": [
+    {
+      "id": "U01",
+      "name": "Nguyễn Hoàng Yến",
+      "email": "hoangyen@gmail.com",
+      "phone": "0909000888",
+      "address": "12 DCS Q1 TP.HCM",
+      "role": "customer"
+    }
+  ],
+  "employees": [
+    {
+      "id": "E01",
+      "name": "Trần Văn Quản Trị",
+      "email": "admin@bikestore.com",
+      "role": "admin",
+      "department": "Sales"
+    }
+  ],
+  "orders": [
+    {
+      "id": "01",
+      "ordererName": "Nguyễn Hoàng Yến",
+      "items": [
+        { "productId": "6764", "quantity": 1, "price": 41000 }
+      ],
+      "totalPrice": 41000,
+      "status": "Đã giao hàng",
+      "shippingAddress": "12 DCS Q1 TP.HCM",
+      "createdAt": "21/05/2025"
+    },
+    {
+      "id": "02",
+      "ordererName": "Nguyễn Hoàng Yến",
+      "items": [
+        { "productId": "67d3", "quantity": 1, "price": 64000 }
+      ],
+      "totalPrice": 64000,
+      "status": "Đang xử lý",
+      "shippingAddress": "12 DCS Q1 TP.HCM",
+      "createdAt": "21/05/2025"
+    }
+  ]
+}

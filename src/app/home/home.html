@@ -1,0 +1,87 @@
+
+    <div class="banner-text">
+        <h1>Xe Đạp Mountain Chất Lượng Cao</h1>
+        <p>Khám phá những con đường mới với xe đạp mountain hiện đại</p>
+        <button class="btn btn-cyan">Xem Ngay</button>
+    </div>
+
+<div class="container mt-5 text-center">
+    <h2 class="mb-4 fw-bold">Loại Xe Đạp</h2>
+    <div class="col-6 col-md-2" *ngFor="let cat of categories">
+        <div class="category-card p-3 shadow-sm border rounded" (click)="filterByCategory(cat.name)">
+            <span class="category-icon">{{ cat.icon }}</span>
+            <span class="category-name ms-2 fw-semibold">{{ cat.name }}</span>
+        </div>
+    </div>
+    <!-- <div class="col-md-2 category-card" (click)="filterByCategory('Địa hình')">
+        <div class="card p-3 shadow-sm border rounded text-center cursor-pointer\\\\\">
+            <span>🏔️ Địa hình</span>
+        </div>
+    </div>
+    <div class="col-md-2 category-card" (click)="filterByCategory('Đua')">
+        <div class="card p-3 shadow-sm border rounded text-center cursor-pointer">
+            <span>🚴‍♂️ Đua</span>
+        </div>
+    </div>
+    <div class="col-md-2 category-card" (click)="filterByCategory('Thành phố')">
+        <div class="card p-3 shadow-sm border rounded text-center cursor-pointer">
+            <span>🏙️ Thành phố</span>
+        </div>
+    </div>
+    <div class="col-md-2 category-card" (click)="filterByCategory('Trẻ em')">
+        <div class="card p-3 shadow-sm border rounded text-center cursor-pointer">
+            <span>👶 Trẻ em</span>
+        </div>
+    </div>
+    <div class="col-md-2 category-card" (click)="filterByCategory('Điện')">
+        <div class="card p-3 shadow-sm border rounded text-center cursor-pointer">
+            <span>🚲 Điện</span>
+        </div>
+    </div> -->
+
+<!-- <div class="container mt-5">
+    <h2 class="mb-4 fw-bold text-center">Sản phẩm Nổi Bật</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col" *ngFor="let p of products">
+            <div class="card h-100 text-center product-card shadow-sm border-0">
+                <div class="p-3">
+                    <img [src]="p['image']" class="card-img-top img-fluid" [alt]="p['name']"
+                        style="max-height: 200px; object-fit: contain;">
+                </div>
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">{{ p.name }}</h5>
+                    <p class="card-text text-danger fw-bold fs-5">
+                        {{ p.price | currency:'VND':'symbol':'1.0-0' }}
+                    </p>
+
+                    <div class="mt-auto d-grid gap-2">
+                        <button class="btn btn-outline-dark btn-sm" (click)="viewProductDetails(p.id.toString())">
+                            Xem chi tiết
+                        </button>
+                        <button class="btn btn-info text-white btn-sm" (click)="addToCart(p)">
+                            Thêm vào giỏ hàng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div class="container mt-5 py-5 bg-light rounded shadow-sm">
+    <div class="row text-center g-4">
+        <div class="col-md-3">
+            <h5>✔️ Chính Hãng 100%</h5>
+        </div>
+        <div class="col-md-3">
+            <h5>🚚 Giao Hàng Nhanh</h5>
+        </div>
+        <div class="col-md-3">
+            <h5>🔧 Bảo Hành Chu Đáo</h5>
+        </div>
+        <div class="col-md-3">
+            <h5>💳 Thanh Toán An Toàn</h5>
+        </div>
+    </div>
+</div>
